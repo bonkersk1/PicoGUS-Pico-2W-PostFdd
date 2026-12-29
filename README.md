@@ -10,6 +10,12 @@ The project explores three functions on a single ISA card using a Raspberry Pi P
 - **Wireless POST diagnostics:** passively capturing BIOS POST codes from ISA port 80h and displaying them through a web interface hosted on the Pico 2 W, without requiring DOS or a network card on the vintage PC. POST monitoring is disabled when GUS is initialized using PGUSINI2.
 - **Virtual floppy image drive:** uploading disk images through the browser, accessing them under DOS via an installable block device driver, and detaching and downloading modified images. The upper 4 MB of the 8 MB PSRAM is reserved for disk images, leaving the lower 4 MB for GUS operation. No conventional floppy controller resources (0x3F0, IRQ 6 or DMA 2) are required.
 
+## Web interface preview
+
+![Stage 2.2B web interface concept preview](docs/web-interface-preview.svg)
+
+*Concept illustration based on the Stage 2.2B interface, with simulated POST codes and disk status. Not a live hardware screenshot.*
+
 ## Development status
 
 The underlying functionality has been tested on a PC/104-based industrial PC. Stage 2.2B is the current experimental development version; final hardware validation is pending.
