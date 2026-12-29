@@ -1,0 +1,61 @@
+PicoGUS 2 W — Stage 2.2b, 360 MHz — HARDWARE TEST CANDIDATE
+=========================================================
+This is the new firmware repair, not another DOS-delay-only build.
+The ARM build and host/emulator tests passed. Real LiPPERT / ISA timing,
+audio performance and actual FDD read/write tests are still outstanding.
+Keep your working Stage 2.1 package unchanged.
+
+1. With the PC switched OFF, remove the socketed Pico 2 W. Hold BOOTSEL,
+   attach USB, release BOOTSEL, copy
+   PicoGUS-2W-Webdisk-POST-360MHz-Stage2.2b-public.uf2 to the RP2350 drive.
+   Disconnect USB and reinstall in the still-powered-off PC.
+2. Start the PC. Connect to PicoGUS-Disk using the public WPA2
+   password PicoGUS-Public. Open http://192.168.4.1/; POST first.
+3. Before PGUSINI2 or a disk driver takes ownership, insert POSTFDD.IMG
+   in the Floppy Drive tab. Run PGDOLD.COM. NORMAL and PACED both should
+   show END PHASE=00, SIGNATURE=55AA, CRC16=2125. No FF-phase is expected.
+   Run PGDTEST.COM; expected same CRC, ideally FF samples=0000.
+   The diagnostics acknowledge the media-change flag: reinsert the image
+   after direct tests and before letting DOS mount it.
+4. Run PGUSINI2.EXE (same existing ULTRASND and ULTRADIR). Check that POST
+   freezes, GUS starts, and GUSMIDIDEMO plays normally. Repeat PGDOLD and
+   PGDTEST after READY. Save the output AND http://192.168.4.1/timing.txt.
+   If a direct test fails, STOP before writing and send the outputs.
+5. For DOS, install only one driver:
+     DEVICE=C:\DOS\PGDISK.SYS
+   Reboot. The driver reports its assigned drive letter. Use only a
+   disposable image first. DIR X:, TYPE X:\README.TXT, then read
+   PATTERN.BIN (4096 bytes). Copy a known file to X:, compare with FC /B,
+   and download the changed image in the web interface. Verify contents
+   externally. PGSAFE.SYS is the conservative R/W fallback; PGDLY.SYS is
+   the old read-only fallback. Never load two of these drivers.
+6. Repeat the web image transfer during GUSMIDIDEMO playback; compare
+   timing counters and listen for glitches. For DOS I/O while music is
+   running use a background-capable GUS player/test if available.
+   Do not assume a foreground DOS demo can run two programs at once.
+7. Save a clean baseline and post-test timing.txt. Download disk changes
+   before power off/reset. If the candidate behaves worse, reflash
+   unchanged Stage 2.1 and use PGDLY.SYS. No rewiring required.
+
+See README-EN.md for the firmware architecture, metrics, and exact planned
+acceptance tests.  No new READY executable is required.
+
+8. Test Eject Disk Image in the Floppy Drive tab. Close all DOS files,
+   download modified data first, confirm discard only deliberately, and
+   check that DOS reports no disk. Reinsert POSTFDD.IMG and verify DIR/TYPE.
+   Eject must be disabled or rejected while the drive is busy.
+
+9. Windows overwrite regression: use a disposable copy with a unique
+   basename in a known folder. Enable the browser's save-location prompt.
+   Insert it, verify the local file field clears, modify one file in DOS,
+   close all DOS files, and click Download Current Image. Select the same
+   folder and confirm Replace. Wait for the browser to finish. In Verify
+   saved file, select that exact original; expect all 1,474,560 bytes to
+   match and its name to match. A known stale copy must fail verification.
+   A renamed copy can match bytes but is reported as a different name.
+   Confirm DOS DIR/TYPE still works without reinserting. If overwrite
+   fails, keep the Pico image mounted and save a separate verified copy;
+   report browser/version, destination and whether a suffix appeared.
+
+
+KNOWN LIMITATIONS: DOS FORMAT and native floppy recognition (A:/B:) are not supported. Use preformatted 1.44 MB FAT12 images. See PUBLIC-RELEASE.md for the public firmware variant.

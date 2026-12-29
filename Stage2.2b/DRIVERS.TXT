@@ -1,0 +1,33 @@
+PicoGUS Pico 2 W — Stage 2.2 DOS drivers and diagnostics
+=========================================================
+Experimental test snapshots; no native floppy recognition or FORMAT support.
+Use preformatted raw 1.44 MB FAT12 images (1,474,560 bytes).
+
+AUTOEXEC.BAT (example; adapt paths and hardware resources):
+  SET ULTRASND=240,1,1,5,5
+  SET ULTRADIR=C:\ULTRASND
+  C:\PGUS\PGUSINI2.EXE
+
+PGUSINI2.EXE initializes GUS and freezes POST capture via integrated READY.
+It retains the original PGUSINIT command-line options. The POST/Webdisk
+functionality is in the GUS firmware slot, not the other sound modes.
+
+CONFIG.SYS: load exactly ONE of the following DOS block device drivers:
+  DEVICE=C:\DOS\PGDISK.SYS
+  PGDISK.SYS: adaptive timing and read/write with sector verification.
+  PGSAFE.SYS: conservative timing, read/write with sector verification.
+  PGDLY.SYS: older read-only, delayed fallback.
+
+DOS assigns a drive letter. This is not a BIOS floppy controller and cannot
+boot the PC; it does not occupy 3F0h, IRQ 6 or DMA 2. Ports: 2A0h–2A4h.
+Use a disposable image for the initial tests. Close files before download,
+eject, switching modes or rebooting; export any changes before power-off.
+A failed sector write does not automatically undo the damaged media contents.
+
+PGDOLD.COM: legacy direct-sector read test (normal and paced).
+PGDTEST.COM: adaptive direct-sector test (normal/safe and FF sample counter).
+PGDWAIT.COM: delayed direct-sector test (normal and wait+paced).
+Run without concurrent DOS volume access; reinsert after these tests before
+mounting, because diagnostic reads acknowledge the media-change flag.
+For supplied POSTFDD.IMG expect signature 55AAh, CRC16 2125h, end phase 00h.
+These tests do not establish full-disk integrity. See START-HERE-EN.txt.
