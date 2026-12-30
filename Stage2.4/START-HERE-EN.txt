@@ -1,0 +1,26 @@
+PicoGUS Pico 2 W – Stage 2.4 / GUSTC (experimental)
+===================================================
+Target: Raspberry Pi Pico 2 W, RP2350, 360 MHz. Full multi-mode firmware.
+Do not flash this image to a Pico 1 or a different hardware variant.
+
+1. Keep a working firmware backup; save any modified virtual disk image.
+2. Verify SHA-256 using SHA256SUMS.txt.
+3. Copy GUSTC-public.uf2 to a real DOS drive as GUSTC.UF2. Use the existing
+   DOS utility: PGFLASH GUSTC.UF2. Confirm and do not interrupt power.
+   BOOTSEL/USB is the fallback. Do not flash from the virtual Webdisk.
+4. Initialize GUS normally with PGUSINI2, retaining the usual IRQ, DMA and
+   base address. Test sound and DMA, then Webdisk and POST.
+5. Connect to AP PicoGUS-Disk with the intentionally public WPA2 password
+   PicoGUS-Public. Browse http://192.168.4.1/ ; timing counters are at
+   http://192.168.4.1/timing.txt. For private use rebuild with your own AP
+   password via PICOGUS_AP_PASSWORD (see source build instructions).
+6. Use the existing DOS block driver with an already formatted 1.44 MB
+   image; save/export modified media before ejection/reset. Native DOS
+   FORMAT and conventional floppy recognition are not supported.
+
+The source ZIP contains the original GUSTC source and DOS tooling; the
+included GUSTC-ANLEITUNG.txt and pre-test results are historical. The
+PUBLIC-RELEASE.md describes the hardware report and public AP variant.
+
+If debugging: note motherboard, DMA/IRQ/port, program and the complete
+timing.txt before restarting. Expected GUS TC observer errors: 0.
