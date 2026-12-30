@@ -21,6 +21,10 @@ Do not flash this image to a Pico 1 or a different hardware variant.
 The source ZIP contains the original GUSTC source and DOS tooling; the
 included GUSTC-ANLEITUNG.txt and pre-test results are historical. The
 PUBLIC-RELEASE.md describes the hardware report and public AP variant.
+The original integrated Stage 2.4 build was tested on an MSI MS-6154 v2
+motherboard with VIA chipset, including DOOM in GUS mode. The public AP
+variant and integrated Stage 2.4 on the LiPPERT Geode LX800 PC/104 remain
+untested.
 
 If debugging: note motherboard, DMA/IRQ/port, program and the complete
 timing.txt before restarting. Expected GUS TC observer errors: 0.

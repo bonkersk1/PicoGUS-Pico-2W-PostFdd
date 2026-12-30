@@ -18,7 +18,7 @@ The project explores three functions on a single ISA card using a Raspberry Pi P
 
 ## Development status
 
-The underlying functionality has been tested on a PC/104-based industrial PC. Stage 2.4 (GUSTC) is the current experimental development snapshot. The longstanding ISA DMA terminal-count problem was isolated with an instrumented DACK-window test and corrected in the full firmware. The project owner reported successful real-hardware operation of the integrated build. See the [Stage 2.4 release notes](Stage2.4/PUBLIC-RELEASE.md) for measured evidence, remaining limitations and test scope.
+Earlier functionality and standalone diagnostic v1 have been tested on a LiPPERT PC/104 industrial PC (AMD Geode LX800). Stage 2.4 (GUSTC) is the current experimental development snapshot. The longstanding ISA DMA terminal-count problem was isolated with an instrumented DACK-window test and corrected in the full firmware. The project owner confirmed successful real-hardware operation of the original integrated Stage 2.4 build on an MSI MS-6154 v2 motherboard with a VIA chipset, including DOOM in Gravis UltraSound mode. Integrated Stage 2.4 validation on the LiPPERT PC/104 remains pending. See the [Stage 2.4 release notes](Stage2.4/PUBLIC-RELEASE.md) for measured evidence, remaining limitations and test scope.
 
 Known limitations:
 
@@ -39,7 +39,7 @@ Stage 2.2a adds safe ejection of the virtual disk image. Stage 2.2b additionally
 
 **Known limitations:** DOS FORMAT and BIOS/DOS recognition as a conventional floppy drive are not supported. Use an already formatted 1.44 MB FAT12 disk image with the provided DOS block driver. Hardware compatibility, simultaneous disk/audio operation and real browser behavior require further testing.
 
-The public firmware uses the intentionally public WPA2 password `PicoGUS-Public` for the `PicoGUS-Disk` access point (http://192.168.4.1/). Only the embedded password bytes were replaced in the original UF2 builds; no other firmware bytes were changed. The public variants have been structurally checked but not independently hardware-tested. The Stage 2.4 private GUSTC original was hardware-tested by the project owner; the public AP variant is a byte-verified credential-only change. For private use rebuild with your own password following the build instructions.
+The public firmware uses the intentionally public WPA2 password `PicoGUS-Public` for the `PicoGUS-Disk` access point (http://192.168.4.1/). Only the embedded password bytes were replaced in the original UF2 builds; no other firmware bytes were changed. The public variants have been structurally checked but not independently hardware-tested. The Stage 2.4 private GUSTC original was hardware-tested by the project owner on the MSI/VIA motherboard; the public AP variant is a byte-verified credential-only change. For private use rebuild with your own password following the build instructions.
 
 The Stage 2.2 full ZIPs include the corresponding source trees, English documentation, DOS drivers, diagnostic tools, test disk image, license notices and checksums. Stage 2.4 provides its exact corresponding source snapshot separately from the public UF2; its release notes supersede the pre-test status in the source archive. See [Stage 2.2b architecture and build guide](Stage2.2b/README-EN.md) or [Stage 2.2a guide](Stage2.2a/README-EN.md).
 

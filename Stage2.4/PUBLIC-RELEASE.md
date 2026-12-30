@@ -12,7 +12,7 @@ The original DMA PIO path sampled ISA terminal count (TC) at one point in a DACK
 
 | Standalone diagnostic | Result |
 | --- | --- |
-| LiPPERT reference, v1 | 70/70 runs passed; final 64 KiB CRC32 5F9A803C; 66/66 TC events |
+| LiPPERT PC/104 (AMD Geode LX800) reference, v1 | 70/70 runs passed; final 64 KiB CRC32 5F9A803C; 66/66 TC events |
 | Failing v1 trace | Block 5: 1024 bytes received, 1008 written, TC absent, output CRC mismatch |
 | MSI MS-6154 v2, v2 TC-WINDOW | 64/64 blocks of 1024 bytes: received and written; zero data errors |
 | Legacy TC sample, same v2 run | 39/64 detected |
@@ -33,7 +33,7 @@ The 25 rescued events (39.1% of the 64 terminal counts in this run) are evidence
 
 ## Validation and release scope
 
-The full integrated GUSTC build passed the recorded ARM build, FIFO model (157,836 accepted bytes), DMA alarm/cancellation/wrap tests and TC-observer model (310 pulse phases, including no-TC/outside-DACK tests). The original 5,673-block, 2,904,576-byte RP2350 UF2 was structurally verified. The project owner then reported that the integrated firmware works in real hardware. A final per-application timing log and explicitly named test platform for this last report were not provided; the isolated diagnostic evidence above is not a claim of full application regression coverage.
+The full integrated GUSTC build passed the recorded ARM build, FIFO model (157,836 accepted bytes), DMA alarm/cancellation/wrap tests and TC-observer model (310 pulse phases, including no-TC/outside-DACK tests). The original 5,673-block, 2,904,576-byte RP2350 UF2 was structurally verified. The project owner confirmed that the original integrated Stage 2.4 firmware works on the MSI MS-6154 v2 motherboard with a VIA chipset, including successful operation of DOOM in Gravis UltraSound mode. This is a practical application-level hardware test, distinct from the standalone diagnostic evidence above. A final per-application timing log was not provided. The LiPPERT PC/104 (AMD Geode LX800) standalone diagnostic v1 results remain a separate reference; integrated Stage 2.4 has not yet been validated on that platform. These results are not a claim of full application regression coverage.
 
 The public UF2 differs from the original tested UF2 **only by two replacements of the embedded access-point password, using the same intentionally public password as previous releases**. The private original remains unchanged and is not distributed. Public file size, UF2 record metadata and all other payload bytes were verified. The public variant has not been separately hardware-tested. The source archive is the original corresponding GUSTC source snapshot, unchanged; historical bundled notes that say a hardware test is pending describe the pre-test state and are superseded by this release note.
 
