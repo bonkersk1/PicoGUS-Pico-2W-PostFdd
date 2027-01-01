@@ -1,0 +1,32 @@
+PicoGUS Pico 2 W – Stage 2.5 / TCACTIVE (experimental)
+======================================================
+Target: Raspberry Pi Pico 2 W, RP2350 ARM, 360 MHz.
+Do not flash this image to Pico 1 or a different hardware variant.
+
+1. Save any modified virtual disk image and retain a working firmware backup.
+2. Verify SHA-256 using SHA256SUMS.txt.
+3. Rename TCACTIVE-public.uf2 to TCACTIVE.UF2 on a real DOS drive.
+   Run the existing utility: PGFLASH TCACTIVE.UF2. Confirm and do not
+   interrupt power. BOOTSEL/USB is the fallback. Do not flash from Webdisk.
+4. Initialize GUS normally with PGUSINI2 and the usual base address, IRQ
+   and DMA channel. Test MIDIDEMO (in the GUS directory), then DOOM in GUS
+   mode. Test the other modes and Webdisk separately.
+5. Connect to AP PicoGUS-Disk (public WPA2 password PicoGUS-Public).
+   Web interface: http://192.168.4.1/
+   Timing and counters: http://192.168.4.1/timing.txt
+   TC qualification and transfer traces: http://192.168.4.1/tcactive.txt
+   Older /tcmon.txt and /tcqual.txt are aliases. Both text endpoints remain
+   in the firmware. Save both before reset when reporting an issue.
+6. Use the existing DOS block driver and an already formatted 1.44 MB
+   image; save/export modified media before ejection/reset. Native DOS
+   FORMAT and conventional floppy recognition are not supported.
+
+The private original TCACTIVE passed GUS MIDIDEMO and DOOM on a LiPPERT
+AMD Geode LX800 PC/104 and MSI MS-6154 v2 (Pentium III, VIA chipset).
+The public UF2 differs only in the two AP credential fields; it has been
+byte-verified, not separately flashed. Source archive is the exact frozen
+candidate; its earlier Stage 2.4 naming and pre-test notes are historical.
+Use PICOGUS_AP_PASSWORD at build time for your own access-point password.
+
+Read PUBLIC-RELEASE.md for the two distinct DMA TC timing issues,
+the qualification and completion fence, actual test data and limitations.
