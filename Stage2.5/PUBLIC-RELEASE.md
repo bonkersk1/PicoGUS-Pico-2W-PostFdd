@@ -30,6 +30,15 @@ The lesson: a wide observation window is needed, but a raw event inside that win
 - The diagnostic counters distinguish raw observations, qualification, active rescue decisions and rescued TCs that actually completed the FIFO fence. Neither dropped diagnostic records nor deferred pairing implies lost DMA data. The diagnostic traces are deliberately bounded; counters continue to accumulate without unbounded logging.
 - No new hardware profile switch is required. Other modes, DOS driver, Webdisk and POST logic are not changed by this TC correction. The firmware remains a 360 MHz overclocked RP2350 build.
 
+## ISA host chipset reference
+
+| Host chipset / core logic | ISA/legacy DMA controller | Reference test host |
+| --- | --- | --- |
+| AMD Geode LX (integrated northbridge) | AMD Geode CS5536 I/O companion | LiPPERT PC/104, Geode LX800 |
+| VIA Apollo Pro133 | VIA VT82C596B southbridge (PCI-to-ISA bridge); VT82C693A northbridge | MSI MS-6154 v2, Pentium III 700 |
+
+The ISA DMA terminal-count results refer to these particular host configurations. The chipset identifications are based on the board documentation ([LiPPERT technical manual](https://www.manualzz.com/doc/37187184/lippert-cool-literunner-2-pc-104-cpu-board-technical-manual), [MSI VA693A manual](https://device.report/m/162fd601f164c4a607d0c8dd834732a06990018c155c1d7b668e424caa2064cd)); individual silicon revisions were not independently recorded. Other boards using these chipsets may have different ISA bus timing and BIOS configurations. The results are not a chipset-wide compatibility guarantee.
+
 ## Real-hardware validation
 
 These are cumulative snapshots of the original tested firmware, not benchmark durations or additive totals. MIDIDEMO runs are comparable; DOOM captures are different lengths.
