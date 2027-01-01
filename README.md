@@ -25,6 +25,15 @@ Known limitations:
 - POST capture depends on the Pico 2 W startup time relative to the host BIOS. Codes emitted before the Pico is ready may be missed. Complete capture and compatibility with other motherboards are not guaranteed.
 - DOS currently recognizes the virtual drive as an installable block device, not a conventional floppy drive. Native floppy recognition and formatting are not supported yet.
 
+## ISA host chipset reference
+
+| Host chipset / core logic | ISA/legacy DMA controller | Reference test host |
+| --- | --- | --- |
+| AMD Geode LX (integrated northbridge) | AMD Geode CS5536 I/O companion | LiPPERT PC/104, Geode LX800 |
+| VIA Apollo Pro133 | VIA VT82C596B southbridge (PCI-to-ISA bridge); VT82C693A northbridge | MSI MS-6154 v2, Pentium III 700 |
+
+The ISA DMA terminal-count results refer to these particular host configurations. The chipset identifications are based on the board documentation ([LiPPERT technical manual](https://www.manualzz.com/doc/37187184/lippert-cool-literunner-2-pc-104-cpu-board-technical-manual), [MSI VA693A manual](https://device.report/m/162fd601f164c4a607d0c8dd834732a06990018c155c1d7b668e424caa2064cd)); individual silicon revisions were not independently recorded. Other boards using these chipsets may have different ISA bus timing and BIOS configurations. The results are not a chipset-wide compatibility guarantee.
+
 ## Downloads – public development snapshots
 
 All versions are experimental 360 MHz builds for the Pico 2 W adaptation. Stage 2.5 includes the qualified DMA terminal-count correction; older snapshots remain available as rollback points.
